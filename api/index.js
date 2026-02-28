@@ -15,7 +15,7 @@ const connectDB = require('./config/mongoose');
 const routes = require('./routes');
 
 // Make all variables from our .env file available in our process
-dotenv.config({ path: '.env.example' });
+dotenv.config();
 
 // Init express server
 const app = express();
