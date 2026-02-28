@@ -13,12 +13,19 @@ const dotenv = require('dotenv');
 const expressStatusMonitor = require('express-status-monitor');
 const connectDB = require('./config/mongoose');
 const routes = require('./routes');
+const cors = require('cors');
 
 // Make all variables from our .env file available in our process
 dotenv.config();
 
 // Init express server
 const app = express();
+
+app.use(
+  cors({
+    origin: 'http://localhost:5173',
+  })
+);
 
 // Connect to MongoDB.
 connectDB();
